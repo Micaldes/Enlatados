@@ -10,7 +10,7 @@ using Enlatados.Scenes.Core.Code.Objects;
 
 namespace Enlatados.Scenes.Core.Code
 {
-    public class Game : IState
+    public class Game : IScenesState
     {
         public States StateID { get; } = States.State_Core;
         public StateManager StateManagement { get; set; } = StateManager.getInstance();
@@ -77,10 +77,10 @@ namespace Enlatados.Scenes.Core.Code
             if (_spawnTimer >= SPAWN_INTERVAL)
             {
                 Lata lataLibre = _latas.getNextAvailable();
-                if (lataLibre != null)
-                {
-                    lataLibre.setActive();
-                }
+                //if (lataLibre != null)
+                //{
+                //    //lataLibre.setActive();
+                //}
                 _spawnTimer = 0f;
             }
 

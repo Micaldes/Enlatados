@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Enlatados.Scenes
 {
-    public interface IState
+    public interface IScenesState
     {
         public States StateID { get; } //Identificador del estado actual, si se quitase no pasaria nada
 

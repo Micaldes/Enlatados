@@ -20,7 +20,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
         int anchoEscalado;
         int altoEscalado;
 
-        protected int lataVida = 5; //Propiedad
+        protected int lataVida = 3; //Propiedad
         private bool active;
         private float escala = 0.05f; // Escala visual
 
@@ -54,7 +54,6 @@ namespace Enlatados.Scenes.Core.Code.Objects
             if (RenderComponent is RenderComponent )
             {
 
-              
                 float posX = Random.Shared.Next(anchoEscalado, Raylib.GetScreenWidth() - anchoEscalado);
                 float posY = -altoEscalado; // Empieza justo por encima del borde superior
 
@@ -75,7 +74,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
                 rc.texture = texturaLata;
             }
 
-            lataVida = 5; //Para las latas base
+            lataVida = 3; //Para las latas base
         }
 
         public void RecibirImpacto()

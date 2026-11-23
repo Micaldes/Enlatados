@@ -2,7 +2,7 @@
 {
     public class StateManager // Singleton
     {
-        private IState estado;
+        private IScenesState estado;
         private static StateManager instance;
 
         private StateManager() { }
@@ -16,7 +16,7 @@
             return instance;
         }
         //---------------------------------------
-        public IState GetEstado() => estado;
+        public IScenesState GetEstado() => estado;
 
         public void changeState(States StateID)
         {

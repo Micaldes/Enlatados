@@ -10,7 +10,7 @@ using static ImageAssets.ImageID;
 
 namespace Enlatados.Scenes.Menu
 {
-    public class Menu : IState
+    public class Menu : IScenesState
     {
         public States StateID { get; } = States.State_Menu; //Ya no te hace falta
         public StateManager StateManagement { get; set; } = StateManager.getInstance();

@@ -6,7 +6,7 @@ using static ImageAssets.ImageID;
 
 namespace Enlatados.Scenes.Credits
 {
-    public class Credits : IState
+    public class Credits : IScenesState
     {
         public States StateID { get; } = States.State_Credits;
         public StateManager StateManagement { get; set; } = StateManager.getInstance();

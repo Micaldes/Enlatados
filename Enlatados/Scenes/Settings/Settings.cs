@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Enlatados.Scenes.Settings
 {
-    public  class Settings : IState
+    public  class Settings : IScenesState
     {
 
         public States StateID { get; } //Identificador del estado actual
