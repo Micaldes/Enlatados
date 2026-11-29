@@ -28,7 +28,7 @@ public class ImageAssets
         [ImageID.Background] = "Background.png",
         [ImageID.Cursor] = "Cursor.png",
         [ImageID.LataNormal1] = "LataEstado1.png",
-        [ImageID.MenuEnlatados] = "MenuEnlatados.png",
+        [ImageID.MenuEnlatados] = "Background.png",
         [ImageID.Explosion] = "LataExplosion.png"
     };
 }
