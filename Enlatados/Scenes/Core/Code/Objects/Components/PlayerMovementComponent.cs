@@ -13,8 +13,8 @@ public class PlayerMovementComponent : Component, IMovementComponent
     }
     
     public void  Move(float deltaTime)
-    { //Aqui no usare delta, ya que el cursor depende unicamente del raton
-        position = Owner.InputComponent.mousePos; //Como es qué va??
+    { 
+        position = Owner.InputComponent.mousePos; 
     }
 
 }

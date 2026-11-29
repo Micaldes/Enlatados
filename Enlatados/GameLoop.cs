@@ -68,7 +68,7 @@ namespace Enlatados
             Raylib.SetTargetFPS(FPS);
             Raylib.ToggleFullscreen();
             //Raylib.SetWindowPosition(100, 100);
-            // Servicios globales (se mantienen vivos durante todo el juego)
+            // Servicios globales
             SoundLoader _soundSystem = new SoundLoader();
             _soundSystem.Initialize();
             controladorServicios.RegisterService<SoundLoader>(_soundSystem);
@@ -81,8 +81,6 @@ namespace Enlatados
             _stateManager = StateManager.getInstance();
             _stateManager.changeState(States.State_Menu); //nada mas inicializarlo, pasamos a menu
 
-           
-
 
         }
 
@@ -93,9 +91,8 @@ namespace Enlatados
 
         private void Update(double deltaFijo)
         {
-            // Si en tu IState.Update() no recibes parámetros, quita (float)deltaFijo
+           
             _stateManager.GetEstado()?.Update();
-            // Mantiene el flujo de audio de la música de fondo actualizado en cada fotograma
             controladorServicios.GetService<SoundLoader>().Update((float)deltaFijo);
         }
 
@@ -104,10 +101,9 @@ namespace Enlatados
             Raylib.BeginDrawing();
             Raylib.ClearBackground(Color.Black);
 
-            // Dibuja el estado que esté activo en ese momento
+            
             _stateManager.GetEstado()?.Render();
 
-            // Los sonidos activos del SoundLoader pueden seguir actualizándose globalmente si lo necesitas
             controladorServicios.GetService<SoundLoader>().Render();
 
             RenderFpsCounter();

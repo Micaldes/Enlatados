@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Enlatados.Scenes
 {
-    public enum States  //Nuestra maquina  FSM
+    public enum States  //maquina  FSM
     {
 
         State_Menu,
