@@ -8,8 +8,7 @@ using System.Threading.Tasks;
 public class ServiceLocator
 {
     private static readonly Dictionary<Type, IService> _services = new Dictionary<Type, IService>();
-    //----------------------------------------
-    //Singleton
+
     public static ServiceLocator instance;
     private ServiceLocator() { }
 
@@ -22,7 +21,7 @@ public class ServiceLocator
 
         return instance;
     }
-    //----------------------------------------
+
 
 
     public  void RegisterService<T>(T service) where T : IService
@@ -30,7 +29,7 @@ public class ServiceLocator
         Type serviceType = typeof(T);
         if (!_services.ContainsKey(serviceType))
         {
-            _services[serviceType] = service; //Añades pares clave valor, Asi evitamos dos servicios de un mismo tipo
+            _services[serviceType] = service; 
         }
     }
 
@@ -39,7 +38,7 @@ public class ServiceLocator
         Type serviceType = typeof(T);
         if (_services.ContainsKey(serviceType))
         {
-            return (T)_services[serviceType];  //Casting a T, T es un servicio concreto e IService es generico
+            return (T)_services[serviceType];  
         }
 
         throw new Exception("No existe el servicio solicitado en el registro de ServiceLocator.");
