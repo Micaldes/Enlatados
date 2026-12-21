@@ -1,4 +1,5 @@
 ﻿using Enlatados.Scenes.Core.Code.Objects;
+using Enlatados.Scenes.Core.Code.Prototype;
 using Raylib_cs;
 using System.Collections.Generic;
 
@@ -9,6 +10,22 @@ namespace Enlatados.Scenes.Core.Code.ObjectPool
         public List<Lata> coleccion { get; set; }
         SoundLoader soundSystem = ServiceLocator.getInstance().GetService<SoundLoader>();
 
+
+
+        public LataPool(int tamaño, List<IPrototype> prototipos)
+        {
+            coleccion = new List<Lata>();
+
+            for (int i = 0; i < tamaño; i++)
+            {
+                int idx = Random.Shared.Next(prototipos.Count);
+                Lata clon = (Lata)prototipos[idx].clone();
+                clon.AddObserver(soundSystem);
+                coleccion.Add(clon);
+            }
+        }
+
+        //Versión antigua del constructor. Para latas normales
         public LataPool(int tamaño, Texture2D texture, float speed)
         {
             coleccion = new List<Lata>();

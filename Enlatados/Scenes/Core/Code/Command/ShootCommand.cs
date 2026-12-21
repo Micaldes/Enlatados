@@ -10,6 +10,7 @@ namespace Enlatados.Scenes.Core.Code.Command
 {
     public class ShootCommand : ICommand
     {
+        //Este es un objeto comando concreto
 
         private Player _player; //Referencia a player
 

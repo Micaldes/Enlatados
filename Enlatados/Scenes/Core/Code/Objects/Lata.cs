@@ -1,5 +1,6 @@
 ﻿using Enlatados.Scenes.Core.Code.Objects.Components;
 using Enlatados.Scenes.Core.Code.Interfaces;
+using Enlatados.Scenes.Core.Code.Prototype;
 using Raylib_cs;
 using System;
 using System.Buffers;
@@ -11,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace Enlatados.Scenes.Core.Code.Objects
 {
-    public class Lata : GameObject , ISubject<EventId>, IObserver<EventId>, IPooleableObject
+    public class Lata : GameObject , ISubject<EventId>, IObserver<EventId>, IPooleableObject, IPrototype
     {
         ServiceLocator controladorServicios;
         SoundLoader soundSystem;
@@ -21,17 +22,22 @@ namespace Enlatados.Scenes.Core.Code.Objects
         int anchoEscalado;
         int altoEscalado;
 
-        protected int lataVida = 3; //Propiedad
+        protected int vidaInicial;
+        protected int lataVida; 
         private bool active;
-        private float escala = 0.05f; // Escala visual
+        private float escala; // Escala visual
 
         private float speed { get; set; } // Para la lata
                                           // 
         private Texture2D texturaLata; // Para recuperarla tras la explosion
-        public Lata(Texture2D texture, float speed)
+        public Lata(Texture2D texture, float speed, int vida = 5, float escala = 0.05f)
         {
             this.speed = speed;
-            texturaLata = texture; //La guardamos
+            this.vidaInicial = vida;
+            this.lataVida = vida;
+            this.escala = escala;
+            texturaLata = texture; 
+
             controladorServicios = ServiceLocator.getInstance();
             soundSystem = controladorServicios.GetService<SoundLoader>();
             Texture2D ExplosionTexture = controladorServicios.GetService<ImageLoader>().GetTexture(ImageAssets.ImageID.Explosion); //Aqui textura explosion
@@ -65,6 +71,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
                 }
             }
             active = true;
+            lataVida = vidaInicial;
         }
 
         public void setInactive()
@@ -123,16 +130,34 @@ namespace Enlatados.Scenes.Core.Code.Objects
 
             if (data == EventId.PlayerShoots)
             {
+                // Centramos el rectángulo en MovementComponent.position para igualar DrawTexturePro con origin centrado
+                Vector2 centro = MovementComponent.position;
+                Rectangle lataRect = new Rectangle(
+                    centro.X - anchoEscalado * 0.5f,
+                    centro.Y - altoEscalado * 0.5f,
+                    anchoEscalado,
+                    altoEscalado
+                );
 
-                // Construyes el rectángulo con la posición y el tamaño de la lata
-                Rectangle lataRect = new Rectangle(MovementComponent.position.X, MovementComponent.position.Y, anchoEscalado, altoEscalado);
-                //Comprobar si mousePos está dentro de las dimensiones de la lata
+                // Comprobar si mousePos está dentro de las dimensiones de la lata (con un ligero margen circular/rectángulo)
+                Vector2 mousePos = Raylib.GetMousePosition();
+                float radio = MathF.Min(anchoEscalado, altoEscalado) * 0.55f;
+                bool impacto = Raylib.CheckCollisionPointRec(mousePos, lataRect)
+                    || Raylib.CheckCollisionPointCircle(mousePos, centro, radio);
 
-                if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(),lataRect))
+                if (impacto)
                 {
                     RecibirImpacto();
                 }
             }
+        }
+
+
+        //Métodos del Prototype
+
+        public IPrototype clone()
+        {
+            return new Lata(texturaLata, speed, vidaInicial, escala); //Devuelve latas idénticas
         }
     }
 }

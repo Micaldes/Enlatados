@@ -7,6 +7,7 @@ using static ImageAssets.ImageID;
 using Enlatados.Scenes.Core.Code.HUD;
 using Enlatados.Scenes.Core.Code.ObjectPool;
 using Enlatados.Scenes.Core.Code.Objects;
+using Enlatados.Scenes.Core.Code.Prototype;
 
 namespace Enlatados.Scenes.Core.Code
 {
@@ -27,10 +28,20 @@ namespace Enlatados.Scenes.Core.Code
         private StaticObject _bg;
         private Cronometro _reloj;
 
+        private List<IPrototype> lista_Prototipos;
       
 
         public void Enter()
         {
+
+            //Aquí las texturas para las variantes de las latas
+
+            Texture2D texNormal = controladorServicios.GetService<ImageLoader>().GetTexture(LataNormal1);
+            Texture2D texCerveza = controladorServicios.GetService<ImageLoader>().GetTexture(Cerveza);
+            Texture2D texFabada = controladorServicios.GetService<ImageLoader>().GetTexture(Fabada);
+            Texture2D texEnergia = controladorServicios.GetService<ImageLoader>().GetTexture(BebidaEnergetica);
+
+
             // Registramos el sistema de sonido como observador de los eventos del jugador
             SoundLoader soundSystem = controladorServicios.GetService<SoundLoader>();
 
@@ -46,8 +57,21 @@ namespace Enlatados.Scenes.Core.Code
             _bg = new StaticObject(new Vector2(0, 0), controladorServicios.GetService<ImageLoader>().GetTexture(Background), SCREEN_WIDTH, SCREEN_HEIGHT);
             _reloj = new Cronometro();
 
+            //Aquí añadiremos las variantes
+            lista_Prototipos = new List<IPrototype>()
+            { 
+                new Lata(texNormal, 150), // Tipo A: estándar (5 HP, sin efecto extra)
+                new Lata(texNormal, 250f, 1), // Variante rápida de estándar
+                new Lata(texFabada, 150f, 1), // Tipo B: cerveza (4 HP, más pequeña, doble puntos)
+                new Lata(texEnergia, 250f, 1), // Tipo C: bebida energética (1 HP, +5 s)
+                new Lata(texCerveza, 150f, 4, 0.04f) // Tipo D: fabada (1 HP, explosiva, +5 pts)
+            };
+        
+
             Texture2D texturaLata = controladorServicios.GetService<ImageLoader>().GetTexture(LataNormal1);
-            _latas = new LataPool(13, texturaLata, 250f);
+            // _latas = new LataPool(13, texturaLata, 250f);
+            _latas = new LataPool(13, lista_Prototipos);
+           
 
             // Ocultamos el cursor del sistema para mostrar solo la mira
             Raylib.HideCursor();
@@ -77,10 +101,7 @@ namespace Enlatados.Scenes.Core.Code
             if (_spawnTimer >= SPAWN_INTERVAL)
             {
                 Lata lataLibre = _latas.getNextAvailable();
-                //if (lataLibre != null)
-                //{
-                //    //lataLibre.setActive();
-                //}
+
                 _spawnTimer = 0f;
             }
 

@@ -6,7 +6,8 @@ public class RenderComponent : Component, IRenderComponent
 {
     public Texture2D texture { get; set; }
     public float Scale { get; set; }
-    public RenderComponent(Texture2D texture, GameObject owner, float scale = 1.0f) : base(owner) { 
+    public RenderComponent(Texture2D texture, GameObject owner, float scale = 1.0f) : base(owner)
+    {
 
         this.texture = texture;
         this.Scale = scale;
@@ -14,11 +15,30 @@ public class RenderComponent : Component, IRenderComponent
 
     public void Render()
     {
-        Raylib.DrawTextureEx(
+        float rotacion = 0f;
+        if (Owner.MovementComponent is LataMovementComponent mov)
+        {
+            rotacion = mov.rotation;
+        }
+
+        float ancho = texture.Width * Scale;
+        float alto = texture.Height * Scale;
+
+        Rectangle source = new Rectangle(0f, 0f, texture.Width, texture.Height);
+        Rectangle dest = new Rectangle(
+            Owner.MovementComponent.position.X,
+            Owner.MovementComponent.position.Y,
+            ancho,
+            alto
+        );
+        Vector2 origin = new Vector2(ancho * 0.5f, alto * 0.5f);
+
+        Raylib.DrawTexturePro(
              texture,
-             Owner.MovementComponent.position,
-             0f, // Rotación en grados
-             Scale,
+             source,
+             dest,
+             origin,
+             rotacion, // Rotación en grados
              Color.White
          );
 

@@ -19,6 +19,12 @@ public class ImageAssets
         LataNormal2,
         LataNormal3,
 
+
+        Fabada, 
+
+        Cerveza,
+
+        BebidaEnergetica, 
         Explosion
 
     }
@@ -29,6 +35,10 @@ public class ImageAssets
         [ImageID.Cursor] = "Cursor.png",
         [ImageID.LataNormal1] = "LataEstado1.png",
         [ImageID.MenuEnlatados] = "Background.png",
-        [ImageID.Explosion] = "LataExplosion.png"
+        [ImageID.Explosion] = "LataExplosion.png",
+        [ImageID.Fabada] = "Fabada.png",
+        [ImageID.Cerveza] = "Cerveza.png",
+        [ImageID.BebidaEnergetica] = "Energy.png"
+
     };
 }
