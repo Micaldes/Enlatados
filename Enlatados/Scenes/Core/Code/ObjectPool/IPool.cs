@@ -10,8 +10,8 @@ namespace Enlatados.Scenes.Core.Code.ObjectPool
     {
         public List<T>coleccion { get; set; }
 
-        public T getNextAvailable();
+        public T getNextAvailable(); //Metodo get
 
-        public void returnObject(T dato);
+        public void returnObject(T dato); //Metodo release
     }
 }

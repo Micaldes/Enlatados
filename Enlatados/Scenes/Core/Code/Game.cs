@@ -19,7 +19,7 @@ namespace Enlatados.Scenes.Core.Code
         private int SCREEN_WIDTH = Raylib.GetScreenWidth();
         private int SCREEN_HEIGHT = Raylib.GetScreenHeight();
 
-        private LataPool _latas;
+        private LataPool _latas; //Instancia del object pool
         private float _spawnTimer = 0f;
         private const float SPAWN_INTERVAL = 1.5f;
 

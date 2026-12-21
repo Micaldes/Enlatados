@@ -1,4 +1,5 @@
 ﻿using Enlatados.Scenes.Core.Code.Objects.Components;
+using Enlatados.Scenes.Core.Code.Interfaces;
 using Raylib_cs;
 using System;
 using System.Buffers;
@@ -10,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Enlatados.Scenes.Core.Code.Objects
 {
-    public class Lata : GameObject , ISubject<EventId>, IObserver<EventId>
+    public class Lata : GameObject , ISubject<EventId>, IObserver<EventId>, IPooleableObject
     {
         ServiceLocator controladorServicios;
         SoundLoader soundSystem;
