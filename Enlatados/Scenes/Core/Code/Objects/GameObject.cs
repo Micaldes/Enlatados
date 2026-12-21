@@ -5,7 +5,7 @@ using System.Numerics;
 
 namespace Enlatados.Scenes.Core.Code.Objects;
 
-public class GameObject : IGameObject
+public abstract class GameObject : IGameObject
 {
    // public GameLoop Parent { get; private set; }
 
@@ -20,6 +20,7 @@ public class GameObject : IGameObject
 
     public void Initialize()
     {
+
 
     }
 
