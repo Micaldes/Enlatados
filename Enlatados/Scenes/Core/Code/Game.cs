@@ -1,4 +1,5 @@
-﻿using Enlatados.Scenes.Core.Code.Flyweight;
+﻿using Enlatados.Scenes.Core.Code.Command;
+using Enlatados.Scenes.Core.Code.Flyweight;
 using Enlatados.Scenes.Core.Code.HUD;
 using Enlatados.Scenes.Core.Code.ObjectPool;
 using Enlatados.Scenes.Core.Code.Objects;
@@ -8,6 +9,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+//using System.Windows.Input;
+using Enlatados.Scenes.Core.Code.Interfaces;
 using static ImageAssets.ImageID;
 
 namespace Enlatados.Scenes.Core.Code
@@ -24,6 +27,14 @@ namespace Enlatados.Scenes.Core.Code
         private LataPool _latas = null!; //Instancia del object pool
         private float _spawnTimer = 0f;
         private const float SPAWN_INTERVAL = 1.5f;
+
+        
+        // ================= COMANDOS =================
+        // Aquí se crean los comandos y se asignan a su receiver
+
+        private ICommand comandoDisparo = null!;
+
+
 
         private Player _player;
         private StaticObject _bg;
@@ -47,6 +58,7 @@ namespace Enlatados.Scenes.Core.Code
            
             // Inicialización de entidades y escenario
             _player = new Player(new Vector2(0, 0), controladorServicios.GetService<ImageLoader>().GetTexture(Cursor));
+            comandoDisparo = new ShootCommand(_player);
             _bg = new StaticObject(new Vector2(0, 0), controladorServicios.GetService<ImageLoader>().GetTexture(Background), SCREEN_WIDTH, SCREEN_HEIGHT);
             _reloj = new Cronometro();
 

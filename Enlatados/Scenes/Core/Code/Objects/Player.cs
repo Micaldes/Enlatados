@@ -8,22 +8,16 @@ namespace Enlatados.Scenes.Core.Code.Objects;
 
 public class Player : GameObject, ISubject<EventId>
 {
-    private ICommand comando;
+   
     public Player(Vector2 position, Texture2D texture): base ()  
     {
-
-        comando = new ShootCommand(this);
-        //Si metemos recarga usamos otro comando
-        // texture = Raylib.LoadTexture("../img/Cursor.png");
+       
         InputComponent = new PlayerInputComponent(this);   
         MovementComponent = new PlayerMovementComponent(position, this);
         RenderComponent = new RenderComponent(texture, this);
        
     }
-    public ICommand getCommand()
-    {
-        return comando;
-    }
+ 
 
     //Receiver del patrón Command: aquí se realiza la acción de disparar
     public void Disparar()

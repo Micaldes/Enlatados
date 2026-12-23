@@ -17,6 +17,7 @@ namespace Enlatados.Scenes.Core.Code.Command
         public ShootCommand(Player p)
         {
                 this._player = p;
+            this._player.InputComponent.setCommand(this);
         }
 
         public void execute()
