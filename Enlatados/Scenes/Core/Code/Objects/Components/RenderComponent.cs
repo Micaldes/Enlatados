@@ -42,5 +42,19 @@ public class RenderComponent : Component, IRenderComponent
              Color.White
          );
 
+        // Si la lata acaba de recibir un impacto, se dibuja otra vez en blanco por encima
+        if (Owner is Lata lata && lata.EstaDestellando())
+        {
+            Raylib.BeginBlendMode(BlendMode.Additive); // Suma luz, así la lata se aclara en vez de taparse
+            Raylib.DrawTexturePro(
+                texture,
+                source,
+                dest,
+                origin,
+                rotacion,
+                Raylib.Fade(Color.White, 0.75f)
+            );
+            Raylib.EndBlendMode();
+        }
     }
 }

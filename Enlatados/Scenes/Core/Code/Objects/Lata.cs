@@ -28,6 +28,16 @@ namespace Enlatados.Scenes.Core.Code.Objects
         private int lataVida; //Vida que le queda a esta lata
         private bool active;
 
+        //Parpadeo blanco al recibir un impacto
+        private const double DURACION_FLASH = 0.08;
+        private double _flashHasta = 0; //Momento en el que se apaga el destello
+
+        //El RenderComponent lo consulta para pintar la lata en blanco
+        public bool EstaDestellando()
+        {
+            return Raylib.GetTime() < _flashHasta;
+        }
+
         public Lata(TipoLata tipo)
         {
             //La lata pide su flyweight a la factoría, así el cliente (Game) solo conoce el tipo
@@ -65,6 +75,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
             }
             active = true;
             lataVida = intrinsicState.getVidaInicial(); //Al salir del pool recupera la vida de su tipo
+            _flashHasta = 0; //Para que no salga del pool destellando
         }
 
         public void setInactive()
@@ -80,6 +91,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
         {
             NotifyObservers(EventId.Impacts);  //Asi el soundLoader ejecutará el sonido
             lataVida -= 1;
+            _flashHasta = Raylib.GetTime() + DURACION_FLASH;   //La lata destella en blanco un instante
 
             if (lataVida == 0)
             {

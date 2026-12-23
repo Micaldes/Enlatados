@@ -37,12 +37,17 @@ namespace Enlatados.Scenes.Core.Code.ObjectPool
         //    }
         //}
 
+        private int _siguiente = 0; //Desde donde se busca la proxima lata libre
+
         public Lata getNextAvailable()
         {
-            for (int i = 0; i < coleccion.Count; i++)
+            for (int n = 0; n < coleccion.Count; n++)
             {
+                int i = (_siguiente + n) % coleccion.Count; //Recorre toda la lista, pero empezando por donde lo dejo
+
                 if (!coleccion[i].isActive())
                 {
+                    _siguiente = (i + 1) % coleccion.Count;
                     coleccion[i].setActive(); // Primero la activas
                     return coleccion[i];      // Luego la devuelves
                 }
