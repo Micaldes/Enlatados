@@ -1,13 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using Raylib_cs;
-using static ImageAssets.ImageID;
+﻿using Enlatados.Scenes.Core.Code.Flyweight;
 using Enlatados.Scenes.Core.Code.HUD;
 using Enlatados.Scenes.Core.Code.ObjectPool;
 using Enlatados.Scenes.Core.Code.Objects;
 using Enlatados.Scenes.Core.Code.Prototype;
+using Raylib_cs;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using static ImageAssets.ImageID;
 
 namespace Enlatados.Scenes.Core.Code
 {
@@ -20,7 +21,7 @@ namespace Enlatados.Scenes.Core.Code
         private int SCREEN_WIDTH = Raylib.GetScreenWidth();
         private int SCREEN_HEIGHT = Raylib.GetScreenHeight();
 
-        private LataPool _latas; //Instancia del object pool
+        private LataPool _latas = null!; //Instancia del object pool
         private float _spawnTimer = 0f;
         private const float SPAWN_INTERVAL = 1.5f;
 
@@ -33,14 +34,6 @@ namespace Enlatados.Scenes.Core.Code
 
         public void Enter()
         {
-
-            //Aquí las texturas para las variantes de las latas
-
-            Texture2D texNormal = controladorServicios.GetService<ImageLoader>().GetTexture(LataNormal1);
-            Texture2D texCerveza = controladorServicios.GetService<ImageLoader>().GetTexture(Cerveza);
-            Texture2D texFabada = controladorServicios.GetService<ImageLoader>().GetTexture(Fabada);
-            Texture2D texEnergia = controladorServicios.GetService<ImageLoader>().GetTexture(BebidaEnergetica);
-
 
             // Registramos el sistema de sonido como observador de los eventos del jugador
             SoundLoader soundSystem = controladorServicios.GetService<SoundLoader>();
@@ -59,12 +52,12 @@ namespace Enlatados.Scenes.Core.Code
 
             //Aquí añadiremos las variantes
             lista_Prototipos = new List<IPrototype>()
-            { 
-                new Lata(texNormal, 150), // Tipo A: estándar (5 HP, sin efecto extra)
-                new Lata(texNormal, 250f, 1), // Variante rápida de estándar
-                new Lata(texFabada, 150f, 1), // Tipo B: cerveza (4 HP, más pequeña, doble puntos)
-                new Lata(texEnergia, 250f, 1), // Tipo C: bebida energética (1 HP, +5 s)
-                new Lata(texCerveza, 150f, 4, 0.04f) // Tipo D: fabada (1 HP, explosiva, +5 pts)
+            {
+              new Lata(TipoLata.Normal), // Tipo A: estándar (5 HP, sin efecto extra)
+              new Lata(TipoLata.NormalRapida), // Variante rápida de estándar
+              new Lata(TipoLata.Fabada), // Tipo D: fabada (1 HP, explosiva, +5 pts)
+              new Lata(TipoLata.Energetica), // Tipo C: bebida energética (1 HP, +5 s)
+              new Lata(TipoLata.Cerveza) // Tipo B: cerveza (4 HP, más pequeña, doble puntos
             };
         
 

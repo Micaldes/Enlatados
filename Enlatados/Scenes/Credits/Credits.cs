@@ -24,19 +24,17 @@ namespace Enlatados.Scenes.Credits
         private string _volver = "VOLVER";
 
         private int _tamTitulo = 60;
-        private int _tamNombre = 36;
-        private int _tamVolver = 32;
+        private int _tamNombre = 40; // Multiplo de 10 para que la letra se vea nitida
 
-        private Vector2 _posTitulo;
-        private Vector2 _posNombre1;
-        private Vector2 _posNombre2;
-        private Vector2 _posNombre3;
-        private Vector2 _posNombre4;
-        private Vector2 _posVolver;
+        // AREAS del cartel y del boton
+        private Rectangle _panel;
+        private Rectangle Volver;
+
+        private Vector2 _mousePos;
 
         public Credits()
         {
-         
+
 
             _bg = new StaticObject(
                 new Vector2(0, 0),
@@ -45,12 +43,8 @@ namespace Enlatados.Scenes.Credits
                 SCREEN_HEIGHT
             );
 
-            _posTitulo = new Vector2((SCREEN_WIDTH - Raylib.MeasureText(_titulo, _tamTitulo)) / 2f, SCREEN_HEIGHT * 0.15f);
-            _posNombre1 = new Vector2((SCREEN_WIDTH - Raylib.MeasureText(_nombre1, _tamNombre)) / 2f, SCREEN_HEIGHT * 0.35f);
-            _posNombre2 = new Vector2((SCREEN_WIDTH - Raylib.MeasureText(_nombre2, _tamNombre)) / 2f, SCREEN_HEIGHT * 0.44f);
-            _posNombre3 = new Vector2((SCREEN_WIDTH - Raylib.MeasureText(_nombre3, _tamNombre)) / 2f, SCREEN_HEIGHT * 0.53f);
-            _posNombre4 = new Vector2((SCREEN_WIDTH - Raylib.MeasureText(_nombre4, _tamNombre)) / 2f, SCREEN_HEIGHT * 0.62f);
-            _posVolver = new Vector2((SCREEN_WIDTH - Raylib.MeasureText(_volver, _tamVolver)) / 2f, SCREEN_HEIGHT * 0.82f);
+            _panel = new Rectangle((SCREEN_WIDTH - 700) / 2, SCREEN_HEIGHT * 0.25f, 700, SCREEN_HEIGHT * 0.5f);
+            Volver = new Rectangle((SCREEN_WIDTH - 200) / 2, SCREEN_HEIGHT * 0.80f, 200, 50);
         }
 
         public void Enter()
@@ -61,11 +55,7 @@ namespace Enlatados.Scenes.Credits
 
         public void HandleInput()
         {
-            Vector2 mousePos = Raylib.GetMousePosition();
-            int anchoVolver = Raylib.MeasureText(_volver, _tamVolver);
-
-            bool sobreVolver = mousePos.X >= _posVolver.X && mousePos.X <= _posVolver.X + anchoVolver &&
-                               mousePos.Y >= _posVolver.Y && mousePos.Y <= _posVolver.Y + _tamVolver;
+            bool sobreVolver = Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), Volver);
 
             if (Raylib.IsKeyPressed(KeyboardKey.Escape) ||
                (Raylib.IsMouseButtonPressed(MouseButton.Left) && sobreVolver))
@@ -76,24 +66,31 @@ namespace Enlatados.Scenes.Credits
 
         public void Update()
         {
+            _mousePos = Raylib.GetMousePosition();
         }
 
         public void Render()
         {
             _bg.Render();
 
-            Raylib.DrawText(_titulo, (int)_posTitulo.X, (int)_posTitulo.Y, _tamTitulo, Color.White);
-            Raylib.DrawText(_nombre1, (int)_posNombre1.X, (int)_posNombre1.Y, _tamNombre, Color.White);
-            Raylib.DrawText(_nombre2, (int)_posNombre2.X, (int)_posNombre2.Y, _tamNombre, Color.White);
-            Raylib.DrawText(_nombre3, (int)_posNombre3.X, (int)_posNombre3.Y, _tamNombre, Color.White);
-            Raylib.DrawText(_nombre4, (int)_posNombre4.X, (int)_posNombre4.Y, _tamNombre, Color.White);
+            // Cartel con cinco tablas: el titulo y los cuatro nombres
+            CartelMadera.DibujarPanel(_panel, 5);
+            DibujarFila(0, _titulo, _tamTitulo, CartelMadera.ColorNeon);
+            DibujarFila(1, _nombre1, _tamNombre, CartelMadera.ColorTexto);
+            DibujarFila(2, _nombre2, _tamNombre, CartelMadera.ColorTexto);
+            DibujarFila(3, _nombre3, _tamNombre, CartelMadera.ColorTexto);
+            DibujarFila(4, _nombre4, _tamNombre, CartelMadera.ColorTexto);
 
-            Vector2 mousePos = Raylib.GetMousePosition();
-            int anchoVolver = Raylib.MeasureText(_volver, _tamVolver);
-            bool sobreVolver = mousePos.X >= _posVolver.X && mousePos.X <= _posVolver.X + anchoVolver &&
-                               mousePos.Y >= _posVolver.Y && mousePos.Y <= _posVolver.Y + _tamVolver;
+            CartelMadera.DibujarBoton(Volver, _volver, _mousePos);
+        }
 
-            Raylib.DrawText(_volver, (int)_posVolver.X, (int)_posVolver.Y, _tamVolver, sobreVolver ? Color.Yellow : Color.White);
+        //Escribe un texto centrado en una de las tablas del cartel
+        private void DibujarFila(int fila, string texto, int tam, Color color)
+        {
+            float altoFila = _panel.Height / 5;
+            int centroX = (int)(_panel.X + _panel.Width / 2);
+            int centroY = (int)(_panel.Y + altoFila * (fila + 0.5f));
+            CartelMadera.DibujarTexto(texto, centroX, centroY, tam, color);
         }
 
         public void Exit()

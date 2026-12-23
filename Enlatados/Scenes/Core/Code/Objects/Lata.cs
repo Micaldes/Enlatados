@@ -9,45 +9,39 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using Enlatados.Scenes.Core.Code.Flyweight;
 
 namespace Enlatados.Scenes.Core.Code.Objects
 {
-    public class Lata : GameObject , ISubject<EventId>, IObserver<EventId>, IPooleableObject, IPrototype
+    //Context del patrón Flyweight: guarda el estado extrínseco (propio de cada lata)
+    public class Lata : GameObject, ISubject<EventId>, IObserver<EventId>, IPooleableObject, IPrototype
     {
         ServiceLocator controladorServicios;
         SoundLoader soundSystem;
 
         public LataExplosionComponent ExplosionComponent { get; set; }
 
-        int anchoEscalado;
-        int altoEscalado;
+        //Referencia al estado intrínseco (compartido por todas las latas del mismo tipo)
+        private LataFlyweight intrinsicState;
 
-        protected int vidaInicial;
-        protected int lataVida; 
+        //Estado extrínseco
+        private int lataVida; //Vida que le queda a esta lata
         private bool active;
-        private float escala; // Escala visual
 
-        private float speed { get; set; } // Para la lata
-                                          // 
-        private Texture2D texturaLata; // Para recuperarla tras la explosion
-        public Lata(Texture2D texture, float speed, int vida = 5, float escala = 0.05f)
+        public Lata(TipoLata tipo)
         {
-            this.speed = speed;
-            this.vidaInicial = vida;
-            this.lataVida = vida;
-            this.escala = escala;
-            texturaLata = texture; 
+            //La lata pide su flyweight a la factoría, así el cliente (Game) solo conoce el tipo
+            this.intrinsicState = LataFlyweightFactory.getInstance().getFlyweight(tipo);
+            this.lataVida = intrinsicState.getVidaInicial();
 
             controladorServicios = ServiceLocator.getInstance();
             soundSystem = controladorServicios.GetService<SoundLoader>();
             Texture2D ExplosionTexture = controladorServicios.GetService<ImageLoader>().GetTexture(ImageAssets.ImageID.Explosion); //Aqui textura explosion
-            ExplosionComponent = new LataExplosionComponent(this,ExplosionTexture);
+            ExplosionComponent = new LataExplosionComponent(this, ExplosionTexture);
 
-            MovementComponent = new LataMovementComponent(Vector2.Zero, speed, this);
-            RenderComponent = new RenderComponent(texture, this, escala);
+            MovementComponent = new LataMovementComponent(Vector2.Zero, intrinsicState.getSpeed(), intrinsicState.getAnchoEscalado() * 0.5f, this);
+            RenderComponent = new RenderComponent(intrinsicState.getTexturaLata(), this, intrinsicState.getEscala());
 
-            anchoEscalado = (int)(RenderComponent.texture.Width * escala);
-            altoEscalado = (int)(RenderComponent.texture.Height * escala);
             active = false;
         }
 
@@ -58,44 +52,45 @@ namespace Enlatados.Scenes.Core.Code.Objects
 
         public void setActive()
         {
-            if (RenderComponent is RenderComponent )
+            if (RenderComponent is RenderComponent)
             {
 
-                float posX = Random.Shared.Next(anchoEscalado, Raylib.GetScreenWidth() - anchoEscalado);
-                float posY = -altoEscalado; // Empieza justo por encima del borde superior
-
+                float posX = Random.Shared.Next(intrinsicState.getAnchoEscalado(), Raylib.GetScreenWidth() - intrinsicState.getAnchoEscalado());
+                float posY = -intrinsicState.getAltoEscalado(); // Empieza justo por encima del borde superior
                 if (MovementComponent is LataMovementComponent mc)
                 {
                     mc.position = new Vector2(posX, posY);
-
+                    mc.Reset(); //Para que no salga del pool con el impulso anterior
                 }
             }
             active = true;
-            lataVida = vidaInicial;
+            lataVida = intrinsicState.getVidaInicial(); //Al salir del pool recupera la vida de su tipo
         }
 
         public void setInactive()
         {
             active = false;
-            if(RenderComponent is RenderComponent rc)
+            if (RenderComponent is RenderComponent rc)
             {
-                rc.texture = texturaLata;
+                rc.texture = intrinsicState.getTexturaLata(); //Recupera su textura tras la explosion
             }
-
-            lataVida = 3; //Para las latas base
         }
 
         public void RecibirImpacto()
         {
             NotifyObservers(EventId.Impacts);  //Asi el soundLoader ejecutará el sonido
             lataVida -= 1;
-           
-            //LLamada a su componente de movimiento que hara el efecto de empuje de la lata
+
             if (lataVida == 0)
             {
                 ExplosionComponent.Explode();
                 NotifyObservers(EventId.LataDestroyed);
                 //setInactive(); Lo hará explosion Component al terminar la explosion
+            }
+            else if (MovementComponent is LataMovementComponent mc)
+            {
+                //LLamada a su componente de movimiento que hara el efecto de empuje de la lata
+                mc.ApplyHitImpulse(Raylib.GetMousePosition());
             }
         }
 
@@ -113,7 +108,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
         }
         public void NotifyObservers(EventId data)
         {
-            foreach(IObserver<EventId> observer in observadores)
+            foreach (IObserver<EventId> observer in observadores)
             {
                 observer.OnUpdate(data);
             }
@@ -123,7 +118,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
         public void OnUpdate(EventId data)
         {
 
-            if (!active ||  ExplosionComponent.IsExploding)
+            if (!active || ExplosionComponent.IsExploding)
             {
                 return; //Ni lo comprueba
             }
@@ -133,15 +128,15 @@ namespace Enlatados.Scenes.Core.Code.Objects
                 // Centramos el rectángulo en MovementComponent.position para igualar DrawTexturePro con origin centrado
                 Vector2 centro = MovementComponent.position;
                 Rectangle lataRect = new Rectangle(
-                    centro.X - anchoEscalado * 0.5f,
-                    centro.Y - altoEscalado * 0.5f,
-                    anchoEscalado,
-                    altoEscalado
+                    centro.X - intrinsicState.getAnchoEscalado() * 0.5f,
+                    centro.Y - intrinsicState.getAltoEscalado() * 0.5f,
+                    intrinsicState.getAnchoEscalado(),
+                    intrinsicState.getAltoEscalado()
                 );
 
                 // Comprobar si mousePos está dentro de las dimensiones de la lata (con un ligero margen circular/rectángulo)
                 Vector2 mousePos = Raylib.GetMousePosition();
-                float radio = MathF.Min(anchoEscalado, altoEscalado) * 0.55f;
+                float radio = MathF.Min(intrinsicState.getAnchoEscalado(), intrinsicState.getAltoEscalado()) * 0.55f;
                 bool impacto = Raylib.CheckCollisionPointRec(mousePos, lataRect)
                     || Raylib.CheckCollisionPointCircle(mousePos, centro, radio);
 
@@ -157,7 +152,8 @@ namespace Enlatados.Scenes.Core.Code.Objects
 
         public IPrototype clone()
         {
-            return new Lata(texturaLata, speed, vidaInicial, escala); //Devuelve latas idénticas
+            //La factoría devuelve el mismo flyweight para el mismo tipo, así que la copia lo comparte
+            return new Lata(intrinsicState.getTipo()); //Devuelve latas idénticas
         }
     }
 }

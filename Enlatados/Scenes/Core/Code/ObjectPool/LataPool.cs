@@ -26,16 +26,16 @@ namespace Enlatados.Scenes.Core.Code.ObjectPool
         }
 
         //Versión antigua del constructor. Para latas normales
-        public LataPool(int tamaño, Texture2D texture, float speed)
-        {
-            coleccion = new List<Lata>();
+        //public LataPool(int tamaño, Texture2D texture, float speed)
+        //{
+        //    coleccion = new List<Lata>();
 
-            for (int i = 0; i < tamaño; i++)
-            {
-                coleccion.Add(new Lata(texture, speed));
-                coleccion[i].AddObserver(soundSystem);
-            }
-        }
+        //    for (int i = 0; i < tamaño; i++)
+        //    {
+        //        coleccion.Add(new Lata(texture, speed));
+        //        coleccion[i].AddObserver(soundSystem);
+        //    }
+        //}
 
         public Lata getNextAvailable()
         {
