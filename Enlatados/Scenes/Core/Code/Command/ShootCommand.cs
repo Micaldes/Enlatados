@@ -14,17 +14,14 @@ namespace Enlatados.Scenes.Core.Code.Command
 
         private Player _player; //Referencia a player
 
-        public ShootCommand(GameObject player)
+        public ShootCommand(Player p)
         {
-            if(player is Player p)
-            {
                 this._player = p;
-            }
         }
 
         public void execute()
         {
-            _player.NotifyObservers(EventId.PlayerShoots);
+            _player.Disparar(); //Receiver del patrón
         }
     }
 }

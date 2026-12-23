@@ -24,6 +24,13 @@ public class Player : GameObject, ISubject<EventId>
     {
         return comando;
     }
+
+    //Receiver del patrón Command: aquí se realiza la acción de disparar
+    public void Disparar()
+    {
+        NotifyObservers(EventId.PlayerShoots);
+    }
+
     List<IObserver<EventId>> observadores = new List<IObserver<EventId>>(); //observadores de eventos
     
     public void AddObserver(IObserver<EventId> observer)
