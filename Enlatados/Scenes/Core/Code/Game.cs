@@ -58,7 +58,8 @@ namespace Enlatados.Scenes.Core.Code
            
             // Inicialización de entidades y escenario
             _player = new Player(new Vector2(0, 0), controladorServicios.GetService<ImageLoader>().GetTexture(Cursor));
-            comandoDisparo = new ShootCommand(_player);
+            comandoDisparo = new ShootCommand(_player); //Estamos instanciado y asignando el receiver
+            _player.InputComponent.setCommand(comandoDisparo); //le pasamos el comando al invoker
             _bg = new StaticObject(new Vector2(0, 0), controladorServicios.GetService<ImageLoader>().GetTexture(Background), SCREEN_WIDTH, SCREEN_HEIGHT);
             _reloj = new Cronometro();
 

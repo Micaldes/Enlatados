@@ -18,7 +18,7 @@ public class PlayerInputComponent : Component, IInputComponent
 
     public void setCommand(ICommand objetoComando)
     {
-        this.objetoComando = objetoComando; 
+        this.objetoComando = objetoComando;  //Guarda el objeto comando a través de setCommand
     }
     public PlayerInputComponent(GameObject owner) : base(owner){
     }
@@ -30,7 +30,7 @@ public class PlayerInputComponent : Component, IInputComponent
         if (Raylib.IsMouseButtonPressed(MouseButton.Left))
         {
             mouseLeftPressed = true;
-            objetoComando?.execute();
+            objetoComando?.execute(); //Lo ejecuta
         }
 
 
