@@ -52,7 +52,7 @@ public class StaticObject : IGameObject
         // Si está dirty, escalamos la textura original al tamaño completo del canvas
         if (dirty)
         {
-            Raylib.BeginTextureMode(_targetCanvas);
+            Raylib.BeginTextureMode(_targetCanvas); //todo lo que dibuje va a este lienzo a partir de aqui
             Raylib.ClearBackground(Color.Blank);
 
             // tomamos toda la imagen

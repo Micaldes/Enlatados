@@ -104,7 +104,10 @@ namespace Enlatados.Scenes.Settings
             controladorServicios.GetService<SoundLoader>().PlayMusic(SoundAssets.SoundID.MenuMusic);
         }
 
-        public void Exit() { }
+        public void Exit()
+        {
+            _bg.Unload(); //Libera el lienzo de la VRAM al salir de la escena
+        }
 
         //Sube o baja el volumen de todo el juego (musica y efectos)
         private void CambiarVolumen(int cambio)

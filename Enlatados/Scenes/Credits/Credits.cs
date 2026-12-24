@@ -95,6 +95,7 @@ namespace Enlatados.Scenes.Credits
 
         public void Exit()
         {
+            _bg.Unload(); //Libera el lienzo de la VRAM al salir de la escena
         }
     }
 }
