@@ -10,8 +10,8 @@ namespace Enlatados.Scenes.Core.Code.HUD
 {
     public class Cronometro : IHud, IObserver<EventId>
     {
-        private float time = 5;
-        private float tiempoMaximo = 5;  //Para saber cuanto hay que llenar la barra
+        private float time = 30;
+        private float tiempoMaximo = 30;  //Para saber cuanto hay que llenar la barra
 
         //Aviso de poco tiempo
         private const float TIEMPO_CRITICO = 10;
