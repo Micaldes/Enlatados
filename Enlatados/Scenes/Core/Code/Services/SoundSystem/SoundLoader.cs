@@ -23,7 +23,7 @@ public class SoundLoader : IService, IGameObject, IObserver<EventId>
         //un Sound al que pasamos como argumento el array de strings que contiene el nombre de los archivos de sonido para cada Sound
         foreach (KeyValuePair<SoundAssets.SoundID, string[]> sound in SoundAssets.SoundFiles)
         {
-            bool isMusic = sound.Key == MenuMusic; // Comprueba si la entrada corresponde a música de fondo
+            bool isMusic = sound.Key == MenuMusic || sound.Key == GameMusic; // Comprueba si la entrada corresponde a música de fondo
             float volume = (sound.Key == ExplosionSound) ? 10f : 0.5f;
             _sounds[sound.Key] = new Sound(sound.Value, isMusic);
         }

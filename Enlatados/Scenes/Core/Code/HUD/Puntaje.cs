@@ -34,7 +34,7 @@ namespace Enlatados.Scenes.Core.Code.HUD;
         public void Render()
         {
             CartelMadera.DibujarPanel(_cartelPuntos, 1);
-            CartelMadera.DibujarTexto("POINTS", (int)_cartelPuntos.X + 54, (int)_cartelPuntos.Y + 30, 20, CartelMadera.ColorTexto);
+            CartelMadera.DibujarTexto("PUNTOS", (int)_cartelPuntos.X + 54, (int)_cartelPuntos.Y + 30, 20, CartelMadera.ColorTexto);
             CartelMadera.DibujarTexto(puntos.ToString(), (int)_cartelPuntos.X + 150, (int)_cartelPuntos.Y + 28, 40, CartelMadera.ColorNeon);
         }
 
@@ -45,4 +45,9 @@ namespace Enlatados.Scenes.Core.Code.HUD;
                 _puntosRestante -= deltaFijo;
             }
         }
-    }
+
+        public int GetPuntos()
+        {
+            return puntos;
+        }
+}

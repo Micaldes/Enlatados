@@ -77,6 +77,10 @@ namespace Enlatados
             _imageSystem.Initialize();
             controladorServicios.RegisterService<ImageLoader>(_imageSystem);
 
+            DataLoader _dataSystem = new DataLoader();
+            _dataSystem.Initialize();
+            controladorServicios.RegisterService<DataLoader>(_dataSystem);
+
             // Inicializamos la máquina de estados y arrancamos en el Menú
             _stateManager = StateManager.getInstance();
             _stateManager.changeState(States.State_Menu); //nada mas inicializarlo, pasamos a menu

@@ -18,8 +18,8 @@ namespace Enlatados.Scenes
         private static readonly Color HoverMaderaClara = new Color(128, 70, 38, 255);
         private static readonly Color HoverMaderaOscura = new Color(66, 33, 18, 255);
         private static readonly Color ColorSombra = new Color(20, 10, 6, 120);
-        private const int PIXEL = 4;       // Tamaño de cada "pixel", parecido al del fondo
-        private const int TAM_TEXTO = 30;  // Multiplo de 10 para que la letra se vea nitida
+        private static int PIXEL => (int)(4 * Raylib.GetScreenHeight() / 1080f);       // Tamaño de cada "pixel", parecido al del fondo
+        private static int TAM_TEXTO => (int)(30 * Raylib.GetScreenHeight() / 1080f);  // Multiplo de 10 para que la letra se vea nitida
 
         //Dibuja un boton como un cartel de madera pixelado, con texto centrado
         public static void DibujarBoton(Rectangle area, string texto, Vector2 mousePos)

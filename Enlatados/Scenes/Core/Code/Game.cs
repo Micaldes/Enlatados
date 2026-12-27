@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using Enlatados.Scenes.Results; //la carpeta de resultados esta ahi
 //using System.Windows.Input;
 using Enlatados.Scenes.Core.Code.Interfaces;
 using static ImageAssets.ImageID;
@@ -106,6 +107,16 @@ namespace Enlatados.Scenes.Core.Code
             _player.Update(deltaFijo);
             _reloj.Update(deltaFijo);
             _puntos.Update(deltaFijo);
+
+            //podriamos hacerlo con el patron observer, siendo el reloj el sujeto y Game el observador
+            //pero pudiendo acceder con un getter, hemos preferido de esta forma
+            if (_reloj.getFinished())
+            {
+                controladorServicios.GetService<DataLoader>().GuardarResultado(_puntos.GetPuntos());
+
+                StateManagement.changeState(States.State_Results);
+                return;
+            }
 
             // Temporizador de aparición
             _spawnTimer += deltaFijo;

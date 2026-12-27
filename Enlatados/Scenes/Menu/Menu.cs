@@ -21,9 +21,16 @@ namespace Enlatados.Scenes.Menu
         private StaticObject _bg;
 
         // AREAS BOTONES (Ajusta los números según tu resolución)
-        private Rectangle Jugar = new Rectangle(860, 340, 200, 50);
-        private Rectangle Ajustes = new Rectangle(860, 410, 200, 50);
-        private Rectangle Creditos = new Rectangle(860, 480, 200, 50);
+        private static float escala = Raylib.GetScreenHeight() / 1080f;
+
+        private Rectangle Jugar = new Rectangle(
+            860 * escala, 340 * escala, 200 * escala, 50 * escala);
+
+        private Rectangle Ajustes = new Rectangle(
+            860 * escala, 410 * escala, 200 * escala, 50 * escala);
+
+        private Rectangle Creditos = new Rectangle(
+            860 * escala, 480 * escala, 200 * escala, 50 * escala);
 
         // ESTETICA BOTONES (cambia aquí los colores)
         private static readonly Color ColorMadera = new Color(150, 84, 44, 255);

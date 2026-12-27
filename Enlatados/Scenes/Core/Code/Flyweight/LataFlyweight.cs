@@ -18,9 +18,9 @@ namespace Enlatados.Scenes.Core.Code.Flyweight
         public LataFlyweight(TipoLata tipo, Texture2D texturaLata, float speed, int vidaInicial, float escala, bool hasTimeBonus)
         {
             this.texturaLata = texturaLata;
-            this.speed = speed;
+            this.speed = this.speed = speed * (Raylib.GetScreenHeight() / 1080f);
             this.vidaInicial = vidaInicial;
-            this.escala = escala;
+            this.escala = escala * (Raylib.GetScreenHeight() / 1080f);//ajuste segun resolucion
 
             anchoEscalado = (int)(texturaLata.Width * escala);
             altoEscalado = (int)(texturaLata.Height * escala);

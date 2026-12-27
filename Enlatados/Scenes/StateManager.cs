@@ -42,6 +42,9 @@
                 case States.State_Credits: 
                     estado = new Enlatados.Scenes.Credits.Credits();
                     break;
+                case States.State_Results:
+                    estado = new Enlatados.Scenes.Results.Results();
+                    break;
 
             }
 

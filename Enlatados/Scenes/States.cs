@@ -12,7 +12,8 @@ namespace Enlatados.Scenes
         State_Menu,
         State_Credits,
         State_Core,
-        State_Settings
+        State_Settings,
+        State_Results
 
 
     }

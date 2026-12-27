@@ -10,8 +10,8 @@ namespace Enlatados.Scenes.Core.Code.HUD
 {
     public class Cronometro : IHud, IObserver<EventId>
     {
-        private float time = 30;
-        private float tiempoMaximo = 30;  //Para saber cuanto hay que llenar la barra
+        private float time = 5;
+        private float tiempoMaximo = 5;  //Para saber cuanto hay que llenar la barra
 
         //Aviso de poco tiempo
         private const float TIEMPO_CRITICO = 10;
@@ -69,7 +69,7 @@ namespace Enlatados.Scenes.Core.Code.HUD
             }
 
             CartelMadera.DibujarPanel(_cartel, 1);
-            CartelMadera.DibujarTexto("TIME", (int)_cartel.X + 54, (int)_cartel.Y + 30, 20, CartelMadera.ColorTexto);
+            CartelMadera.DibujarTexto("TIEMPO", (int)_cartel.X + 54, (int)_cartel.Y + 30, 20, CartelMadera.ColorTexto);
             CartelMadera.DibujarTexto(segundos.ToString(), (int)_cartel.X + 150, (int)_cartel.Y + 28, 40, color);
 
             DibujarBarra(color);
@@ -144,7 +144,9 @@ namespace Enlatados.Scenes.Core.Code.HUD
             _posMensaje = Raylib.GetMousePosition(); // La lata muere de un clic, asi que ahi estaba
         }
 
-
+        public bool getFinished() {
+            return time <= 0;
+        }
         public void OnUpdate(EventId data)
         {
             if (data == EventId.BonusTimeDestroyed)
