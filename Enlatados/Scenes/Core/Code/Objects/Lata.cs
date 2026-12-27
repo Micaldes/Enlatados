@@ -27,6 +27,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
         //Estado extrínseco
         private int lataVida; //Vida que le queda a esta lata
         private bool active;
+        
 
         //Parpadeo blanco al recibir un impacto
         private const double DURACION_FLASH = 0.08;
@@ -66,7 +67,7 @@ namespace Enlatados.Scenes.Core.Code.Objects
             {
 
                 float posX = Random.Shared.Next(intrinsicState.getAnchoEscalado(), Raylib.GetScreenWidth() - intrinsicState.getAnchoEscalado());
-                float posY = -intrinsicState.getAltoEscalado(); // Empieza justo por encima del borde superior
+                float posY = Raylib.GetScreenHeight() + intrinsicState.getAltoEscalado(); // Empieza justo por debajo del borde inferior
                 if (MovementComponent is LataMovementComponent mc)
                 {
                     mc.position = new Vector2(posX, posY);
@@ -97,6 +98,10 @@ namespace Enlatados.Scenes.Core.Code.Objects
             {
                 ExplosionComponent.Explode();
                 NotifyObservers(EventId.LataDestroyed);
+                if (intrinsicState.getHasTimeBonus()) //si la lata suma tiempo
+                {
+                    NotifyObservers(EventId.BonusTimeDestroyed);
+                }
                 //setInactive(); Lo hará explosion Component al terminar la explosion
             }
             else if (MovementComponent is LataMovementComponent mc)

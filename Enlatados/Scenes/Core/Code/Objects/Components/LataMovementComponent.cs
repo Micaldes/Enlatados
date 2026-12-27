@@ -13,10 +13,15 @@ public class LataMovementComponent : Component, IMovementComponent
     private readonly float _speed;
     private readonly float _mitadAncho; // Para que no se salga por los lados
 
+    private const float GRAVEDAD = 900f;
+
+    //Velocidad al aparecer
+    private float _velocidadVertical;
+
     // Rebote al recibir un disparo
-    private const float FUERZA_LATERAL = 250f;
-    private const float FUERZA_VERTICAL = 450f;
-    private const float FRENADO = 4f;   // Más alto = el rebote dura menos
+    private const float FUERZA_LATERAL = 650f;
+    private const float FUERZA_VERTICAL = 1050f;
+    private const float FRENADO = 1f;   // Más alto = el rebote dura menos
     private Vector2 _impulso;           // Velocidad extra del golpe, se va apagando
 
     public LataMovementComponent(Vector2 position, float speed, float mitadAncho, GameObject owner) : base(owner)
@@ -30,6 +35,11 @@ public class LataMovementComponent : Component, IMovementComponent
     public void Reset()
     {
         _impulso = Vector2.Zero;
+
+        // Calculamos la velocidad necesaria para alcanzar la parte superior
+        float altura = Raylib.GetScreenHeight();
+
+        _velocidadVertical = -MathF.Sqrt(2f * GRAVEDAD * altura);
 
         // Ángulo inicial aleatorio
         rotation = Random.Shared.NextSingle() * 360f;
@@ -57,9 +67,21 @@ public class LataMovementComponent : Component, IMovementComponent
 
     public void Move(float deltaTime)
     {
-        // Caída normal + impulso del golpe
-        float x = position.X + _impulso.X * deltaTime;
-        float y = position.Y + (_speed + _impulso.Y) * deltaTime;
+        //aplicamos la gravedad a _velocidadVertical (empieza negativa y va aumentando-> disminuye el impulso hacia arriba)
+        //cuando llega a 0 empezará a bajar, pero como queremos que deje de bajar cuando llegue a la velocidad de caída definida por el tipo
+        //cuando llegue a ser _speed, dejará de bajar.
+        if (_velocidadVertical > _speed) 
+        {
+            _velocidadVertical = _speed;
+        }
+        else {
+            _velocidadVertical += GRAVEDAD * deltaTime;
+        }
+            // Caída normal + impulso del golpe
+            float x = position.X + _impulso.X * deltaTime;
+        float y = position.Y + (_velocidadVertical + _impulso.Y) * deltaTime;
+
+        
 
         // Si toca un lateral, rebota hacia dentro
         float maxX = Raylib.GetScreenWidth() - _mitadAncho;

@@ -60,23 +60,23 @@ namespace Enlatados.Scenes.Core.Code.Flyweight
             switch (tipo)
             {
                 case TipoLata.Normal:
-                    nuevo = new LataFlyweight(tipo, texNormal, 150f, 5, 0.05f);
+                    nuevo = new LataFlyweight(tipo, texNormal, 350f, 5, 0.05f,false);
                     break;
 
                 case TipoLata.NormalRapida:
-                    nuevo = new LataFlyweight(tipo, texNormal, 250f, 1, 0.05f);
+                    nuevo = new LataFlyweight(tipo, texNormal, 350f, 1, 0.05f, false);
                     break;
 
                 case TipoLata.Cerveza:
-                    nuevo = new LataFlyweight(tipo, texCerveza, 150f, 4, 0.04f);
+                    nuevo = new LataFlyweight(tipo, texCerveza, 350f, 4, 0.04f, false);
                     break;
 
                 case TipoLata.Fabada:
-                    nuevo = new LataFlyweight(tipo, texFabada, 150f, 1, 0.05f);
+                    nuevo = new LataFlyweight(tipo, texFabada, 350f, 1, 0.05f, false);
                     break;
 
                 case TipoLata.Energetica:
-                    nuevo = new LataFlyweight(tipo, texEnergia, 250f, 2, 0.05f);
+                    nuevo = new LataFlyweight(tipo, texEnergia, 350f, 2, 0.05f, true);
                     break;
 
                 default:

@@ -39,9 +39,11 @@ namespace Enlatados.Scenes.Core.Code
         private Player _player;
         private StaticObject _bg;
         private Cronometro _reloj;
+        private Puntaje _puntos;
 
         private List<IPrototype> lista_Prototipos;
-      
+        private int[] pesos = { 2, 2, 2, 3, 2 }; //probabilidad de cada lata
+
 
         public void Enter()
         {
@@ -62,6 +64,7 @@ namespace Enlatados.Scenes.Core.Code
             _player.InputComponent.setCommand(comandoDisparo); //le pasamos el comando al invoker
             _bg = new StaticObject(new Vector2(0, 0), controladorServicios.GetService<ImageLoader>().GetTexture(Background), SCREEN_WIDTH, SCREEN_HEIGHT);
             _reloj = new Cronometro();
+            _puntos = new Puntaje();
 
             //Aquí añadiremos las variantes
             lista_Prototipos = new List<IPrototype>()
@@ -76,7 +79,7 @@ namespace Enlatados.Scenes.Core.Code
 
             Texture2D texturaLata = controladorServicios.GetService<ImageLoader>().GetTexture(LataNormal1);
             // _latas = new LataPool(13, texturaLata, 250f);
-            _latas = new LataPool(13, lista_Prototipos);
+            _latas = new LataPool(13, lista_Prototipos, pesos);
            
 
             // Ocultamos el cursor del sistema para mostrar solo la mira
@@ -87,6 +90,7 @@ namespace Enlatados.Scenes.Core.Code
             {
                 _player.AddObserver(_latas.coleccion[i]);
                 _latas.coleccion[i].AddObserver(_reloj);
+                _latas.coleccion[i].AddObserver(_puntos);
             }
 
             _player.AddObserver(soundSystem);
@@ -101,6 +105,7 @@ namespace Enlatados.Scenes.Core.Code
         {
             _player.Update(deltaFijo);
             _reloj.Update(deltaFijo);
+            _puntos.Update(deltaFijo);
 
             // Temporizador de aparición
             _spawnTimer += deltaFijo;
@@ -123,7 +128,7 @@ namespace Enlatados.Scenes.Core.Code
                     else
                     {
                         lata.Update(deltaFijo);
-                        if (lata.MovementComponent.position.Y > Raylib.GetScreenHeight())
+                        if (lata.MovementComponent.position.Y > Raylib.GetScreenHeight()+100) //no desaparece en el límite inferior porque si no desaparecería al aparecer
                         {
                             lata.setInactive();
                         }
@@ -146,6 +151,7 @@ namespace Enlatados.Scenes.Core.Code
 
             _player.Render();
             _reloj.Render();
+            _puntos.Render();
         }
 
         public void Exit()

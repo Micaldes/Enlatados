@@ -11,22 +11,22 @@ namespace Enlatados.Scenes.Core.Code.HUD
     public class Cronometro : IHud, IObserver<EventId>
     {
         private float time = 30;
-        private float tiempoMaximo = 30;  // Para saber cuanto hay que llenar la barra
+        private float tiempoMaximo = 30;  //Para saber cuanto hay que llenar la barra
 
-        // Aviso de poco tiempo
+        //Aviso de poco tiempo
         private const float TIEMPO_CRITICO = 10;
         private static readonly Color ColorAviso = new Color(255, 90, 70, 255);
 
-        // Cartel de arriba a la izquierda
+        //Cartel de arriba a la izquierda
         private static readonly Rectangle _cartel = new Rectangle(20, 20, 320, 76);
         private const int PIXEL = 4;
 
-        // Aviso flotante de "+5" al destruir una lata
+        //Aviso flotante de "+5" al destruir una lata
         private static readonly Color ColorBonus = new Color(120, 255, 140, 255);
         private const float DURACION_BONUS = 1.2f;
         private float _bonusRestante = 0f;
 
-        // Mensajes de animo al destruir una lata
+        //Mensajes de animo al destruir una lata
         private static readonly string[] MENSAJES =
         {
             "NICE!", "GREAT SHOT!", "BULLSEYE!", "BOOM!",
@@ -35,10 +35,10 @@ namespace Enlatados.Scenes.Core.Code.HUD
         private const float DURACION_MENSAJE = 1.1f;
         private float _mensajeRestante = 0f;
         private string _mensaje = "";
-        private int _ultimoMensaje = -1;  // Para no repetir el mismo dos veces seguidas
-        private Vector2 _posMensaje;      // Donde estaba la lata al reventarla
+        private int _ultimoMensaje = -1;//Para no repetir el mismo dos veces seguidas
+        private Vector2 _posMensaje;//Donde estaba la lata al reventarla
 
-        private float _parpadeo = 0f; // Avanza con el tiempo para hacer parpadear los segundos
+        private float _parpadeo = 0f;//Avanza con el tiempo para hacer parpadear los segundos
 
         public void Update(float deltaFijo)
         {
@@ -147,7 +147,7 @@ namespace Enlatados.Scenes.Core.Code.HUD
 
         public void OnUpdate(EventId data)
         {
-            if (data == EventId.LataDestroyed)
+            if (data == EventId.BonusTimeDestroyed)
             {
                 time += 5;
                 _bonusRestante = DURACION_BONUS; // Dispara el aviso de "+5"

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 public enum EventId
 {
     PlayerShoots,
-
     LataDestroyed,
-    Impacts
+    Impacts,
+    BonusTimeDestroyed
 }

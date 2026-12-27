@@ -10,9 +10,12 @@ namespace Enlatados.Scenes.Core.Code.Flyweight
         private readonly Texture2D texturaLata;
         private readonly int anchoEscalado;
         private readonly int altoEscalado;
+        private readonly bool hasTimeBonus;
+        //atributo que indica el puntaje
+        //atributo que indica el tiempo que se añade
         private readonly TipoLata tipo;
 
-        public LataFlyweight(TipoLata tipo, Texture2D texturaLata, float speed, int vidaInicial, float escala)
+        public LataFlyweight(TipoLata tipo, Texture2D texturaLata, float speed, int vidaInicial, float escala, bool hasTimeBonus)
         {
             this.texturaLata = texturaLata;
             this.speed = speed;
@@ -23,6 +26,7 @@ namespace Enlatados.Scenes.Core.Code.Flyweight
             altoEscalado = (int)(texturaLata.Height * escala);
 
             this.tipo = tipo;
+            this.hasTimeBonus = hasTimeBonus;
         }
 
         public int getVidaInicial()
@@ -58,6 +62,10 @@ namespace Enlatados.Scenes.Core.Code.Flyweight
         public TipoLata getTipo()
         {
             return tipo;
+        }
+
+        public bool getHasTimeBonus() {
+            return hasTimeBonus;
         }
     }
 }
